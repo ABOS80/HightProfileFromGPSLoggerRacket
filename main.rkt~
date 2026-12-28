@@ -1,6 +1,0 @@
-#lang racket
-
-(require csv-reading)
-
-(define gps-data
-  (call-with-input-file "./CSV/29152305.csv" csv->list))
