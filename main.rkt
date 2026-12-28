@@ -57,8 +57,11 @@
 
 (let*
     ([data (computeSectionsAndFilter gps-data)]
-     [profile (map (lambda (row) (list (list-ref row 4) (list-ref row 2))) data)])
-  (plot (lines profile)))
+     [profile (map (lambda (row) (list (list-ref row 4) (list-ref row 2))) data)]
+     [path (map (lambda (row) (list (list-ref row 1) (list-ref row 0))) data)])
+  (plot-new-window? #t)
+  (plot (lines profile))
+  (plot (lines path)))
 
 
 
