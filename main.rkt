@@ -20,14 +20,14 @@
 
 (define (PtoP-Length point1 point2)
   (let*(
-       [dla (degrees->radians (- (first point1) (first point2)))]
-       [dlo (degrees->radians (- (second point1) (second point2)))]
+       [dla (degrees->radians ((first point1) . - . (first point2)))]
+       [dlo (degrees->radians ((second point1) . - . (second point2)))]
        [fp1 (degrees->radians (first point1))]
        [fp2 (degrees->radians (first point2))]
-       [a (+ (sqr (sin (/ dla 2))) (* (* (cos fp1) (cos fp2)) (sqr (sin (/ dlo 2)))) )]
-       [b (* 2(atan (sqrt a) (sqrt (- 1 a))))]
+       [a ((sqr (sin (/ dla 2))) . + . (((cos fp1) . * . (cos fp2)) . * . (sqr (sin (/ dlo 2)))) )]
+       [b (2 . * . (atan (sqrt a) (sqrt (1 . - . a))))]
        )
-    (* EarthRadius b)
+    (EarthRadius . * . b)
     )
   )
 
@@ -38,7 +38,7 @@
                  (append newList (list (append (list-ref listOfPoints 0)
                                          (list (+ (list-ref (list-ref listOfPoints 0) 3) acc))
                                          )))
-                 (+ acc (list-ref (list-ref listOfPoints 0) 3)))]
+                 (acc . + . (list-ref (list-ref listOfPoints 0) 3) ))]
       )
   )
 
